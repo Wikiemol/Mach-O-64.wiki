@@ -1,5 +1,3 @@
-Introduction
-=============
 Why have I made this?
 ----------------------
 There are currently very few (cheap) resources that teach Assembly programming well that are both for beginners and geared towards OS X.
