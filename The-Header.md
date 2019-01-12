@@ -208,3 +208,4 @@ In `main.o` the flags field reads `0x2000` which is `MH_SUBSECTIONS_VIA_SYMBOLS`
 `reserved` field
 -----------------
 The last thing in the header file is the `reserved` field. As far as I am aware, this field is not currently used for anything, but it is here in case Apple decides to use it for something in the future. By adding this field in advance, they won't have to worry as much about backwards compatibility issues. 
+

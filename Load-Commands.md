@@ -1,4 +1,5 @@
-#Load Commands
+Load Commands
+=============
 
 Immediately following the header is a list of load commands. Every load command has a different structure, but each load command has two fields in common, the `cmd` field and the `cmdsize` field. `loader.h` has a pretty good explanation in its comments.
 

@@ -16,7 +16,7 @@ What the "RTFD" and "LMGTFY" people don't understand, and what many writers of o
 
 This document is written with searching the internet in mind. I have often chosen specific words and phrases carefully to yield the best results in search engines, and I make a point of making those phrases clear. Im addition, I chose the concepts explained so that, when understood, they will make it easier to yield accurate and up to date results in a google search, so that if push comes to shove, you won't sound stupid on stack exchange or IRC, and so that even if something I say is innacurate or becomes outdated in the future, you can still fill in the gaps with your own independent research. These concepts should help you no matter what architecture and ABI you are learning.
 
-So if you are a n00b of the past, someone who, for example, is interested in learning about the now ancient 32 bit PowerPC architecture for whatever ungodly reason, this document should help you out (even though there are probably better references for you to use and you shouldn't be trying to resurrect voldemort). If you are a n00b of the present (living in a time near 2019), then this document will definitely help you out, because thats what I am – a n00b of the present – so I feel you. If you are a n00b of the future, and the future is a post apocalyptic wasteland devoid of detailed documentation, then this should help you wade through the scattered puddles of information found throughout the internet so that you can quickly find the puddles which are most relevant and helpful, and turn those puddles of information into oceans of understanding.
+So if you are a n00b of the past, someone who, for example, is interested in learning about the now ancient 32 bit PowerPC architecture for whatever ungodly reason, this document should help you out (even though there are probably better references for you to use and you shouldn't be trying to resurrect voldemort). If you are a n00b of the present (living in a time near 2019), then this document will definitely help you out, because thats what I am - a n00b of the present - so I feel you. If you are a n00b of the future, and the future is a post apocalyptic wasteland devoid of detailed documentation, then this should help you wade through the scattered puddles of information found throughout the internet so that you can quickly find the puddles which are most relevant and helpful, and turn those puddles of information into oceans of understanding.
 
 IMPORTANT 
 ---------
@@ -58,3 +58,4 @@ Would be represented like this in the file:
 |Byte 1  |Byte 2|Byte 3|Byte 4|Byte 5  |Byte 6|Byte 7  |
 |:------:|------|------|------|:------:|------|:------:|
 |`field1`|      |      |      |`field2`|      |`field3`|
+
