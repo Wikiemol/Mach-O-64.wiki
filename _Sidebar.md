@@ -13,4 +13,4 @@
 	* [flags Field](./The-Header#flags-field)
 	* [reserved field](./The-Header#reserved-field)
 * [Load Commands](./Load-Commands)
-	* [Load Commands: Segment Command](./Load-Commands:-Segment-Command)
+	* [Segment Command](./Load-Commands:-Segment-Command)
