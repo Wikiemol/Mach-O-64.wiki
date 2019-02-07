@@ -14,3 +14,5 @@
 	* [reserved field](./The-Header#reserved-field)
 * [Load Commands](./Load-Commands)
 	* [Segment Command](./Load-Commands:-Segment-Command)
+		* [Fields](./Load-Commands:-Segment-Command#fields)
+		* [Section_64](./Load-Commands:-Segment-Command#section_64)
