@@ -1,4 +1,4 @@
-#Segment command (`LC_SEGMENT_64`) and Section
+# Segment command (`LC_SEGMENT_64`) and Section
 
 So now we will take a look at our first load command, the `segment_command_64` command. This is probably the most common load command in Mach-O 64 bit files. 
 
@@ -48,17 +48,17 @@ If none of this makes sense, don't worry, it will make more sense before the end
 Fields
 --------
 
-###`cmd` and `cmdsize`
+### `cmd` and `cmdsize`
 
 As mentioned on the Load Commands page, the `cmd` and `cmdsize` fields are common to all load commands. 
 
-###`segname` field
+### `segname` field
 
 The next field is the `segname` field, which normally holds the name of the segment. However, for relocatable object files, such as `main.o`, the segment name is usually blank. We'll see why later on this page, when we talk about **sections**. 
 
 (You can see this if you open the `a.out` file in the hex editor.
 
-###`vmaddr`, `vmsize`, `fileoff`, and `filesize`
+### `vmaddr`, `vmsize`, `fileoff`, and `filesize`
 
 The next field `vmaddr` represents where this segment will be loaded into virtual memory. Because relocatable object files are not loaded into virtual memory directly, for `main.o` this field represents an offset from the start of the memory image portion of the Mach-O file. In `a.out`, which is a loadable executable file that has more than one segment command, you can see this more clearly. The `__TEXT` segment has a `vmaddr` of 0x100000000, even though it starts at the beginning of the memory image portion of the file. 
 
@@ -68,17 +68,17 @@ The next field `vmaddr` represents where this segment will be loaded into virtua
 
 For many segments, `vmsize` will be the same as `filesize`. However, sometimes a segment command tells the loader to generate some data that is not present in the file. For example, there is a segment in `a.out` (where `segname` is `__PAGEZERO`) which tells the loader to fill a certain number of bytes in memory with 0s. This segment does not store these 0s in the file, that would be horribly inefficient, so the `filesize` is 0, but the `vmsize` is much larger.
 
-###`maxprot` and `initprot`
+### `maxprot` and `initprot`
 
 The least significant three bits of these fields represent "read", "write", and "execute" permissions respectively. With a syscall, the program can change these flags at runtime, but the `maxprot` field dictates exactly which flags can be turned on and which can't.
 
 
 
-###`nsects` field
+### `nsects` field
 
 This is the number of sections in the file. Exactly `nsects` `section_64` structs immediately follow the `segment_command_64` struct. These structs tell the loader where each section is in the segment. We will cover this in more details in a second.
 
-###`flags` field
+### `flags` field
 
 
 The flags field is defined by the following bit masks:
@@ -121,22 +121,22 @@ struct section_64 { /* for 64-bit architectures */
 ```
 There are `nsect` of these structs immediately following the `segment_command_64` struct. They are considered part of the over all segment command structure, in that their size is included in the `cmdsize` field. 
 
-###`sectname` and `segname` fields
+### `sectname` and `segname` fields
 
 These are somewhat self explanatory, these fields contain the name of the section and the name of the segment. One thing to note, however, is that in relocatable object files such as `main.o`, `section_64.segname` is different than `segment_command_64.segname`, as the latter is empty, as discussed earlier. 
 
 However, in `a.out`, `section_64.segname` is the same as `segment_command_64.segname`.
 
 
-###`addr` field
+### `addr` field
 
 This will be the address that the section will appear in virtual memory.
 
-###`size` field, `offset` field
+### `size` field, `offset` field
 
 Size in bytes of the section, and offset from the start of the file respectively.
 
-###`align` field
+### `align` field
 
 This field is the logarithm base 2 of the **memory alignment** of the section. For example, if the `align` field is 3, that means the section will be aligned to 2^3. 
 
@@ -148,6 +148,6 @@ However, it's size is 77 bytes, which is not a multiple of the **memory alignmen
 
 The reason that this is done is that the processor actually accesses memory in chunks at a time. [Here](https://www.ibm.com/developerworks/library/pa-dalign/) is a very good article that explains it well. ([or here](https://web.archive.org/web/20190113155923/https://www.ibm.com/developerworks/library/pa-dalign/), if that link is dead)
 
-###`reloff` and `nreloc` field
+### `reloff` and `nreloc` field
 
 (... to be continued) This project is currently ongoing. I am working on it in my spare time. If you are interested in this project, email me at kingweko@gmail.com so I know that there is a demand.
